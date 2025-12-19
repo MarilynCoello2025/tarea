@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Datos del Usuario</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffefd5;
+  padding: 30px;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 3px solid #ff9800;
+}
+
+h2 {
+  text-align: center;
+  color: #e65100;
+}
+
+/* BOTÓN CON ANIMACIÓN */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background-color: #ff5722;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  background-color: #e64a19;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+}
+
+.resultado {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #fff3e0;
+  border: 2px dashed #ff9800;
+  border-radius: 10px;
+}
+
+.resultado h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #bf360c;
+}
+
+.dato {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #4e342e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🎨 Formulario de Datos</h2>
+
+  <button onclick="iniciar()">🚀 Ingresar datos</button>
+
+  <div id="resultado" class="resultado" style="display:none;"></div>
+</div>
+
+<script>
+function iniciar() {
+
+  const nombre = prompt('Ingrese su nombre completo:');
+  const fechaTexto = prompt('Ingrese su fecha de nacimiento (AAAA-MM-DD):');
+  const sangre = prompt('Ingrese su tipo de sangre (Ej: O+):');
+  const altura = prompt('Ingrese su altura en pulgadas:');
+  const pesoKg = prompt('Ingrese su peso en kilogramos:');
+  const genero = prompt('Ingrese su genero (masculino/femenino):');
+
+  const fecha = new Date(fechaTexto);
+  const hoy = new Date();
+
+  let edad = hoy.getFullYear() - fecha.getFullYear();
+  const m = hoy.getMonth() - fecha.getMonth();
+  if (m < 0 || (m === 0 && hoy.getDate() < fecha.getDate())) {
+    edad--;
+  }
+
+  const pesoLb = (pesoKg * 2.20462).toFixed(2);
+
+  /* CONDICIÓN ESTRICTA PARA GÉNERO */
+  const generoLimpio = genero.trim().toLowerCase();
+  let textoGenero;
+
+  if (generoLimpio === "masculino") {
+    textoGenero = "Masculino";
+  } else if (generoLimpio === "femenino") {
+    textoGenero = "Femenino";
+  } else {
+    textoGenero = "No especificado";
+  }
+
+  const resultado = document.getElementById("resultado");
+  resultado.style.display = "block";
+
+  resultado.innerHTML = `
+    <h3>Datos del Usuario</h3>
+    <div class="dato"><strong>Nombre:</strong> ${nombre}</div>
+    <div class="dato"><strong>Edad:</strong> ${edad} años</div>
+    <div class="dato"><strong>Tipo de sangre:</strong> ${sangre}</div>
+    <div class="dato"><strong>Altura:</strong> ${altura} pulgadas</div>
+    <div class="dato"><strong>Peso:</strong> ${pesoLb} lb</div>
+    <div class="dato"><strong>Género:</strong> ${textoGenero}</div>
+  `;
+}
+</script>
+
+</body>
+</html>
